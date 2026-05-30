@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto final</title>
+    <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/phaser@v4.0.0/dist/phaser.min.js"></script>
+    <script src="/assets/js/Player.js"></script>
+    <script src="/assets/js/Enemy.js"></script>
+    <script src="/assets/js/Skeleton.js"></script> <script src="/assets/js/Items.js"></script>
+    <script src="/assets/js/Hud.js"></script>
+    <script src="/assets/js/Nivel1.js"></script>
+    <script src="/assets/js/Derrota.js"></script>
+    <script src="./assets/js/Principal.js"></script>
+    <script src="./assets/js/IngresoNombre.js"></script>
+    <script src="./assets/js/Intro.js"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #121212;
+        }
+    </style>
+</head>
+<body>
+    <div id="container-juego"></div>
+    <script>
+        const config = {
+            type: Phaser.AUTO,
+            width: 800,
+            height: 600,
+            parent: 'container-juego',
+            scene: [Nivel1, IngresoNombre, Intro, Principal, Derrota],
+            physics: {
+                default: 'arcade',
+                arcade: {
+                    gravity: { y: 350 },
+                    debug: true // Cambia a false cuando ya no quieras ver los cuadros verdes y rosas de las hitboxes
+                }
+            }
+        };
+        const game = new Phaser.Game(config);
+    </script>
+</body>
+</html>
